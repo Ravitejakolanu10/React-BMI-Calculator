@@ -1,0 +1,69 @@
+import { use, useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+
+function App() {
+  const [weight, setWeight] = useState()
+  const [height, setHeight] = useState()
+  const [bmi, setBmi] = useState('')
+  const [message, setMessage] = useState('')
+
+
+  let calcBmi = (e)=> {
+
+    e.preventDefault()
+
+    if(weight === 0 || height === 0){
+      alert("please enter valid a Weight and Height")
+    }
+    else {
+      let bmi = (weight / (height*height)*703)  
+      setBmi(bmi.toFixed(1))
+    
+
+    if(bmi < 25){
+      setMessage("You are Under Weight")
+    }
+    else if (bmi >=25 && bmi < 30) {
+      setMessage("You are a Healthy Person")
+    }
+    else{
+      setMessage("you are over Weight")
+    }
+
+  }
+  }
+
+  let reload = () => {
+      window.location.reload()
+    }
+
+  return (
+    <div className='App'>
+      <div className='container'>
+        <form onSubmit={calcBmi}>
+          <div>
+            <label htmlFor="weight">Weight (lbs)</label>
+            <input type="text" placeholder='Enter Weight Value' value={weight} onChange={(e) => setWeight(e.target.value)}/>
+          </div>
+          <div>
+            <label htmlFor="height">Height (inch)</label>
+            <input type="text" placeholder='Enter Height Value' value={height} onChange={(e) => setHeight(e.target.value)}/>
+          </div>
+          <div >
+            <button className='btn'>Submit</button>
+            <button className='btn btn-outline' onClick={reload}>Reload</button>
+          </div>
+
+          <div className='center'>
+            <h3>Your BMI is : {bmi}</h3>
+            <p>{message}</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+export default App
